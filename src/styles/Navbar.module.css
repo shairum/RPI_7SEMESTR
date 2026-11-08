@@ -1,0 +1,213 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(238, 240, 243, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(207, 212, 220, 0.7);
+}
+
+.inner {
+  padding-top: 14px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.logoMark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #2f6fd0 10%, #28a6a0 100%);
+  color: #fff;
+  font-family: var(--heading);
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(47, 111, 208, 0.28);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brandName {
+  font-family: var(--heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.brandTag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.phone {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.phone:hover {
+  color: var(--accent);
+}
+
+.cta {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 18px rgba(47, 111, 208, 0.24);
+}
+
+.cta:hover {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+.navBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 6px;
+  border-radius: 12px;
+  background: linear-gradient(100deg, var(--nav-start) 10%, var(--nav-end) 100%);
+  box-shadow: 0 10px 24px rgba(45, 62, 88, 0.16);
+}
+
+.navScroll {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.navButton {
+  flex: 0 0 auto;
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.navButton:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.active {
+  background: rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.findButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #2b5b9e;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.findButton:hover {
+  background: #f1f6fd;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 860px) {
+  .phone {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .inner {
+    padding-top: 10px;
+  }
+
+  .logoMark {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    font-size: 19px;
+  }
+
+  .brandName {
+    font-size: 18px;
+  }
+
+  .cta {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
+
+  .navBar {
+    gap: 8px;
+  }
+
+  .navButton {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .findButton {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

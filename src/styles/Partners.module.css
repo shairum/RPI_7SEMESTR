@@ -1,0 +1,313 @@
+.page {
+  padding-bottom: 8px;
+}
+
+.hero {
+  padding: 46px 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(40, 166, 160, 0.12), transparent 45%),
+    var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.title {
+  max-width: 800px;
+  font-size: clamp(30px, 3.8vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  max-width: 680px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.logoStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.stripLink {
+  display: grid;
+  place-items: center;
+  width: 170px;
+  height: 78px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stripLink:hover {
+  border-color: rgba(47, 111, 208, 0.35);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.stripLogo {
+  max-width: 100%;
+  max-height: 46px;
+  object-fit: contain;
+}
+
+.section {
+  margin-top: 46px;
+}
+
+.partnerList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.partnerCard {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 36px;
+  padding: 32px 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.partnerCard:hover {
+  border-color: #d5dce6;
+  box-shadow: var(--shadow);
+}
+
+.partnerLogoCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-right: 32px;
+  border-right: 1px solid var(--line);
+}
+
+.partnerLogo {
+  width: 100%;
+  max-width: 190px;
+  height: 64px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.partnerIndustry {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.partnerTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.partnerName {
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+.partnerExternal {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  font-size: 17px;
+  transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.partnerExternal:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translate(1px, -1px);
+}
+
+.partnerText {
+  margin-top: 12px;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.66;
+}
+
+.partnerCooperation {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--teal);
+  border-radius: 0 8px 8px 0;
+  background: var(--teal-soft);
+  color: #23635f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.partnerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.partnerLink span {
+  transition: transform 0.18s ease;
+}
+
+.partnerLink:hover span {
+  transform: translate(2px, -2px);
+}
+
+.formatsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.formatCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formatCard:hover {
+  border-color: rgba(47, 111, 208, 0.35);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.formatNumber {
+  font-family: var(--heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: rgba(47, 111, 208, 0.28);
+}
+
+.formatTitle {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.formatText {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 46px;
+  padding: 38px 42px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 90% -20%, rgba(40, 166, 160, 0.4), transparent 45%),
+    #182130;
+  color: #fff;
+}
+
+.ctaTitle {
+  font-size: clamp(22px, 2.6vw, 30px);
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.ctaText {
+  max-width: 620px;
+  margin-top: 8px;
+  color: #9fabbd;
+  font-size: 14px;
+}
+
+.ctaButton {
+  flex: 0 0 auto;
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--accent-strong);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ctaButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 900px) {
+  .partnerCard {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 28px;
+  }
+
+  .partnerLogoCol {
+    padding-right: 0;
+    padding-bottom: 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .formatsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 34px 26px;
+  }
+
+  .cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .formatsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .stripLink {
+    width: calc(50% - 5px);
+  }
+}

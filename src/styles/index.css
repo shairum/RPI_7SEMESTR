@@ -1,0 +1,130 @@
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --surface-soft: #f7f8fa;
+  --surface-dark: #161c26;
+  --text: #1b1f27;
+  --text-soft: #4c5561;
+  --muted: #7c8591;
+  --label: #b7bdc7;
+  --line: #e2e5ea;
+  --line-strong: #cfd4dc;
+  --accent: #2f6fd0;
+  --accent-strong: #23549f;
+  --accent-soft: #eaf1fc;
+  --teal: #28a6a0;
+  --teal-soft: #e6f6f4;
+  --nav-start: #7d9fc7;
+  --nav-end: #b7b9bd;
+  --danger: #c8453c;
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 2px 8px rgba(27, 35, 52, 0.06);
+  --shadow: 0 14px 34px rgba(27, 35, 52, 0.08);
+  --shadow-lg: 0 30px 70px rgba(20, 30, 50, 0.18);
+  --sans: 'Segoe UI Variable', 'Segoe UI', system-ui, Roboto, Arial, sans-serif;
+  --heading: 'Segoe UI Variable Display', 'Segoe UI', system-ui, Roboto, Arial, sans-serif;
+
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--heading);
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-strong);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: rgba(47, 111, 208, 0.2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+}
