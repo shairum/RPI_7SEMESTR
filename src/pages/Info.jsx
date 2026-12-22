@@ -4,7 +4,7 @@ import { lecturers } from '../data/lecturers.js'
 import { advantages, partners, stats, steps, subjectAreas, testimonials } from '../data/site.js'
 import styles from '../styles/Info.module.css'
 
-const Info = ({ onNavigate, onFindLecturer, onOpenLecturer, onOpenDirection }) => {
+const Info = ({ onNavigate, onFindLecturer, onOpenDirection }) => {
   const featuredLecturers = ['petrov', 'smirnova', 'kozlova']
     .map((id) => lecturers.find((lecturer) => lecturer.id === id))
     .filter(Boolean)
@@ -191,7 +191,7 @@ const Info = ({ onNavigate, onFindLecturer, onOpenLecturer, onOpenDirection }) =
                 key={lecturer.id}
                 lecturer={lecturer}
                 compact
-                onOpen={() => onOpenLecturer(lecturer)}
+                onBook={() => onNavigate('link')}
               />
             ))}
           </div>

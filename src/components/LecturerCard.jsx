@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import LecturerDetailsModal from './LecturerDetailsModal.jsx'
 import styles from '../styles/LecturerCard.module.css'
 
 const gradients = {
@@ -14,8 +15,8 @@ const gradients = {
   'Международные отношения': 'linear-gradient(135deg, #214e6b, #5b8fae)',
 }
 
-const LecturerCard = ({ lecturer, compact = false, onOpen, onBook }) => {
-  const [expanded, setExpanded] = useState(false)
+const LecturerCard = ({ lecturer, compact = false, onBook }) => {
+  const [detailsOpen, setDetailsOpen] = useState(false)
   const firstTariff = lecturer.tariffs[0]
   const experienceLabel = `${lecturer.experience} лет стажа`
   const degreeLabel = lecturer.degree === 'нет' ? 'Практикующий эксперт' : lecturer.degree
@@ -65,79 +66,22 @@ const LecturerCard = ({ lecturer, compact = false, onOpen, onBook }) => {
           <span className={styles.priceValue}>{firstTariff.price}</span>
         </div>
 
-        {compact ? (
-          <button type="button" className={styles.more} onClick={onOpen}>
-            Смотреть программу
-          </button>
-        ) : (
-          <button
-            type="button"
-            className={`${styles.more} ${expanded ? styles.moreActive : ''}`}
-            onClick={() => setExpanded((value) => !value)}
-            aria-expanded={expanded}
-          >
-            {expanded ? 'Свернуть' : 'Подробнее'}
-            <span className={styles.chevron} aria-hidden="true">
-              ↓
-            </span>
-          </button>
-        )}
+        <button
+          type="button"
+          className={styles.more}
+          onClick={() => setDetailsOpen(true)}
+          aria-haspopup="dialog"
+        >
+          {compact ? 'Смотреть программу' : 'Подробнее'}
+        </button>
       </div>
 
-      {!compact && expanded ? (
-        <div className={styles.details}>
-          <dl className={styles.facts}>
-            <div>
-              <dt>Образование</dt>
-              <dd>{lecturer.education}</dd>
-            </div>
-            <div>
-              <dt>Учёная степень</dt>
-              <dd>{lecturer.degree === 'нет' ? 'нет' : lecturer.degree}</dd>
-            </div>
-            <div>
-              <dt>Опыт преподавания</dt>
-              <dd>{lecturer.experience} лет</dd>
-            </div>
-          </dl>
-
-          <div className={styles.disciplines}>
-            {lecturer.disciplines.map((discipline) => (
-              <details key={discipline.title} className={styles.discipline}>
-                <summary className={styles.summary}>
-                  <span className={styles.summaryTitle}>{discipline.title}</span>
-                  <span className={styles.summaryMeta}>
-                    {discipline.topics.length} тем
-                    <span className={styles.toggle} aria-hidden="true">
-                      +
-                    </span>
-                  </span>
-                </summary>
-                <div className={styles.disciplineBody}>
-                  <p className={styles.disciplineDescription}>{discipline.description}</p>
-                  <ol className={styles.topics}>
-                    {discipline.topics.map((topic) => (
-                      <li key={topic}>{topic}</li>
-                    ))}
-                  </ol>
-                </div>
-              </details>
-            ))}
-          </div>
-
-          <div className={styles.tariffs}>
-            {lecturer.tariffs.map((tariff) => (
-              <div key={tariff.label} className={styles.tariff}>
-                <span className={styles.tariffLabel}>{tariff.label}</span>
-                <span className={styles.tariffPrice}>{tariff.price}</span>
-              </div>
-            ))}
-          </div>
-
-          <button type="button" className={styles.book} onClick={onBook}>
-            Записаться на занятие
-          </button>
-        </div>
+      {detailsOpen ? (
+        <LecturerDetailsModal
+          lecturer={lecturer}
+          onClose={() => setDetailsOpen(false)}
+          onBook={onBook}
+        />
       ) : null}
     </article>
   )
