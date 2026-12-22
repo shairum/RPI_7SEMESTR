@@ -43,15 +43,6 @@ function App() {
     setFinderOpen(false)
   }, [])
 
-  const openLecturer = useCallback(
-    (lecturer) => {
-      setLecturerFilter('all')
-      setLecturerQuery(lecturer.name)
-      navigate('lecturers')
-    },
-    [navigate],
-  )
-
   const openDirection = useCallback(
     (direction) => {
       setLecturerFilter(direction)
@@ -96,7 +87,6 @@ function App() {
           <Info
             onNavigate={navigate}
             onFindLecturer={openFinder}
-            onOpenLecturer={openLecturer}
             onOpenDirection={openDirection}
           />
         ) : null}
